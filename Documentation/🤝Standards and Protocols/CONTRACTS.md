@@ -72,3 +72,24 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
 | IEEE 802.3 PoE classes | PoE class field |
 | dBu, dBV, dBm | level units written to IFC |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| IFC writer | `IfcWriter`, `readIfc`, `systemTypeOf`, `protocolsOf`, `schemaOf`; fixed stamp `1970-01-01T00:00:00`; GlobalIds are uuid5 | [`js/ifcSpine.js:80`](../../js/ifcSpine.js#L80) |
+| connector words | `ElectricalConnectionType`, `ConnectionSubtype`, `ConnectionGender`, `ConductorFunction`; `APK_Terminal.ConnectorAsDeclared`, `PinCount` | [`js/ifcConnector.js:52`](../../js/ifcConnector.js#L52) |
+| `APK_Terminal`, `APK_PortTerminal` | TerminalId, Side, Pinout, NominalLevel, InputImpedance or SourceImpedance; SignalFormat, Level, Impedance, PhantomPower, PoEClass, OpticalWavelength, PinIds, PinColours | [`js/portIfc.js:73`](../../js/portIfc.js#L73) |
+| tables | APKTable ids `portbuddy-pins`, `portbuddy-interfaces` | [`js/portApp.js:22`](../../js/portApp.js#L22) |
+| `vendor-connectors.mjs [--check]` | builds `vendor/apk-contracts/apk-connectors.js` from the contracts vocabulary; `--check` exits 1 when stale | [`scripts/vendor-connectors.mjs:65`](../../scripts/vendor-connectors.mjs#L65) |
+| `validate-ifc.py` output | JSON per file: `file, schema, statements, first, pset_problems, connections, ids_failed, ports, oracle` | [`scripts/validate-ifc.py:61`](../../scripts/validate-ifc.py#L61) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, package.json, config/connectors.json, js/portModel.js, js/portHost.js, js/portIfc.js, js/ifcConnector.js, js/ifcSpine.js (same bytes as PortalBuddy), js/portApp.js to the drawing code, scripts/vendor-connectors.mjs, scripts/vendor-ifc.mjs, scripts/validate-ifc.py.
+
+Not read: the SVG drawing at the end of js/portApp.js, index.html, css/theme.css, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
